@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Micro-Brand Passport</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">MP</span>
+          <div>
+            <p class="eyebrow">Market intelligence</p>
+            <h1>Micro-Brand Passport</h1>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Primary">
+          <a href="#run" class="active">Run Passport</a>
+          <a href="#scores">Scores</a>
+          <a href="#narratives">Narratives</a>
+          <a href="#data">Data</a>
+        </nav>
+        <div class="system-strip">
+          <span class="status-dot"></span>
+          <span id="healthText">Checking API</span>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SEA launch readiness</p>
+            <h2>Country selection, scoring, and GTM planning in one operator view.</h2>
+          </div>
+          <div class="metrics-row" aria-label="System metrics">
+            <div>
+              <span id="cacheHits">0</span>
+              <small>Cache hits</small>
+            </div>
+            <div>
+              <span id="totalRequests">0</span>
+              <small>Requests</small>
+            </div>
+          </div>
+        </header>
+
+        <section id="run" class="control-surface" aria-labelledby="runTitle">
+          <div class="panel input-panel">
+            <div class="panel-head">
+              <h3 id="runTitle">Passport Input</h3>
+              <button id="sampleButton" class="ghost-button" type="button">Load sample</button>
+            </div>
+            <form id="passportForm">
+              <label>
+                Brand name
+                <input id="brandName" name="brandName" required minlength="2" value="HerbalGlow" />
+              </label>
+              <label>
+                Category
+                <input
+                  id="category"
+                  name="category"
+                  required
+                  minlength="2"
+                  value="Functional Beverage"
+                />
+              </label>
+              <label>
+                Selling points
+                <textarea id="sellingPoints" name="sellingPoints" rows="4">Low sugar
+Plant-based ingredients
+Portable daily energy</textarea>
+              </label>
+              <fieldset>
+                <legend>Target countries</legend>
+                <label class="check-row"><input type="checkbox" name="countries" value="SG" checked /> Singapore</label>
+                <label class="check-row"><input type="checkbox" name="countries" value="MY" checked /> Malaysia</label>
+                <label class="check-row"><input type="checkbox" name="countries" value="ID" checked /> Indonesia</label>
+              </fieldset>
+              <button id="runButton" class="primary-button" type="submit">Run passport</button>
+            </form>
+          </div>
+
+          <div id="scores" class="panel score-panel">
+            <div class="panel-head">
+              <h3>Market Entry Scores</h3>
+              <span id="cacheState" class="pill">Not run</span>
+            </div>
+            <div id="scoreGrid" class="score-grid"></div>
+          </div>
+        </section>
+
+        <section id="narratives" class="panel">
+          <div class="panel-head">
+            <h3>Localized Narratives</h3>
+            <span id="requestId" class="muted">No request yet</span>
+          </div>
+          <div id="narrativeList" class="narrative-list"></div>
+        </section>
+
+        <section class="split-section">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>30-Day GTM Plan</h3>
+            </div>
+            <div id="gtmPlan" class="timeline"></div>
+          </div>
+
+          <div id="data" class="panel">
+            <div class="panel-head">
+              <h3>Data Provenance</h3>
+              <span id="datasetVersion" class="pill">Loading</span>
+            </div>
+            <p id="methodology" class="methodology"></p>
+            <ul id="sourceNotes" class="source-list"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>

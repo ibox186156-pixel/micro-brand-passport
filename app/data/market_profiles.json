@@ -1,0 +1,30 @@
+{
+  "version": "2026.05.local-demo",
+  "methodology": "Demo calibration for portfolio and local development. Replace with cited third-party market data before commercial use.",
+  "source_notes": [
+    "World Bank Logistics Performance Index can inform logistics_readiness calibration.",
+    "World Bank and IMF country indicators can inform market_size calibration.",
+    "Marketplace, ad-library, and category-search data can inform competition_pressure calibration.",
+    "OECD, World Bank governance indicators, import rules, and local regulator sources can inform risk_factor calibration."
+  ],
+  "countries": {
+    "SG": {
+      "market_size": 85.0,
+      "competition_pressure": 40.0,
+      "logistics_readiness": 95.0,
+      "risk_factor": 10.0
+    },
+    "MY": {
+      "market_size": 70.0,
+      "competition_pressure": 65.0,
+      "logistics_readiness": 80.0,
+      "risk_factor": 20.0
+    },
+    "ID": {
+      "market_size": 95.0,
+      "competition_pressure": 85.0,
+      "logistics_readiness": 50.0,
+      "risk_factor": 35.0
+    }
+  }
+}
